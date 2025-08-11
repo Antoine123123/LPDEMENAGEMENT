@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Guide Pratique du Changement de Fournisseur d'Énergie</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f5f5f5;
+    }
+
+    /* Mise en page type A4 par "page" */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 20px auto;
+      padding: 40px;
+      background: #fff;
+      box-shadow: 0 0 20px rgba(0,0,0,0.08);
+      page-break-after: always;
+      position: relative;
+    }
+    .page-number {
+      position: absolute;
+      bottom: 20px;
+      right: 30px;
+      color: #6b7280;
+      font-size: 14px;
+    }
+
+    /* Couverture */
+    .cover {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #06b6d4 100%);
+      color: #fff;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+      opacity: .3;
+      z-index: 0;
+    }
+    .cover .logo,
+    .cover h1,
+    .cover .subtitle,
+    .cover .brand { position: relative; z-index: 1; }
+    .logo {
+      width: 120px; height: 120px;
+      background: rgba(255,255,255,.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 40px;
+      backdrop-filter: blur(10px);
+      font-size: 48px;
+    }
+    .cover h1 {
+      font-size: 3.2em;
+      font-weight: 700;
+      margin-bottom: 30px;
+      text-shadow: 0 4px 8px rgba(0,0,0,.25);
+      line-height: 1.1;
+    }
+    .cover .subtitle {
+      font-size: 1.4em;
+      font-weight: 300;
+      opacity: .95;
+      margin-bottom: 40px;
+    }
+    .cover .brand {
+      position: absolute;
+      bottom: 40px; left: 50%; transform: translateX(-50%);
+      font-size: 1.1em; font-weight: 600;
+      background: rgba(255,255,255,.2);
+      padding: 14px 28px; border-radius: 30px;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Titres & texte */
+    h1 {
+      color: #1e3a8a;
+      font-size: 2.2em;
+      font-weight: 700;
+      margin-bottom: 24px;
+      border-bottom: 4px solid #3b82f6;
+      padding-bottom: 12px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    h2 {
+      color: #1e40af;
+      font-size: 1.6em;
+      font-weight: 600;
+      margin: 26px 0 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    h3 {
+      color: #1e40af;
+      font-size: 1.2em;
+      font-weight: 600;
+      margin: 20px 0 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    h4 { font-size: 1.05em; margin-bottom: 8px; color: #0f172a; }
+    p { margin: 12px 0; font-size: 16px; text-align: justify; }
+    ul, ol { margin: 12px 0; padding-left: 28px; }
+    li { margin: 6px 0; }
+
+    /* Blocs spéciaux */
+    .intro-section {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      padding: 24px; border-radius: 16px; margin: 24px 0;
+      border-left: 6px solid #3b82f6;
+    }
+    .highlight-box {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      padding: 22px; border-radius: 14px; margin: 22px 0;
+      border-left: 6px solid #f59e0b;
+      position: relative;
+    }
+    .highlight-box::before {
+      content: '💡';
+      position: absolute; top: -10px; left: 18px;
+      background: #f59e0b; width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 18px;
+      box-shadow: 0 6px 12px rgba(245,158,11,.35);
+    }
+
+    /* Stats cards */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px; margin: 22px 0;
+    }
+    .stat-card {
+      background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 14px;
+      padding: 18px; text-align: center;
+    }
+    .stat-number { font-size: 28px; font-weight: 700; color: #1e3a8a; }
+    .stat-label { font-size: 14px; color: #6b7280; }
+
+    /* Timeline */
+    .timeline { display: grid; gap: 18px; margin-top: 10px; }
+    .timeline-item {
+      display: grid; grid-template-columns: 56px 1fr; gap: 14px;
+      background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 14px; padding: 16px;
+      align-items: start;
+    }
+    .timeline-icon {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: #eff6ff; border: 1px solid #bfdbfe; font-size: 26px;
+      color: #1e40af;
+    }
+
+    /* Grille des critères */
+    .criteria-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 16px; margin: 12px 0 20px;
+    }
+    .criteria-card {
+      background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 14px; padding: 16px;
+    }
+
+    /* CTA section */
+    .cta-section {
+      margin-top: 18px; padding: 28px; border-radius: 16px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 70%);
+      color: #fff; text-align: center;
+    }
+    .cta-button {
+      display: inline-block; margin-top: 14px; padding: 12px 20px;
+      background: #f59e0b; color: #0f172a; text-decoration: none; font-weight: 700;
+      border-radius: 999px;
+    }
+    .cta-button:hover { filter: brightness(1.05); }
+
+    /* Tableau comparaison */
+    .comparison-table {
+      width: 100%; border-collapse: collapse; margin-top: 12px;
+      font-size: 15px;
+    }
+    .comparison-table thead th {
+      background: #eff6ff; color: #1e3a8a; border-bottom: 2px solid #bfdbfe;
+      padding: 10px; text-align: left;
+    }
+    .comparison-table tbody td {
+      border-bottom: 1px solid #e5e7eb; padding: 10px; vertical-align: top;
+    }
+    .comparison-table .winner { background: #ecfdf5; color: #065f46; font-weight: 700; }
+
+    /* FAQ */
+    .faq-item { margin: 14px 0; }
+    .faq-question {
+      background: #eef2ff; color: #1e3a8a; padding: 12px 14px; border-radius: 10px;
+      font-weight: 600;
+    }
+    .faq-answer {
+      background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 10px;
+      padding: 12px 14px; margin-top: 8px;
+    }
+
+    /* Impression */
+    @media print {
+      body { margin: 0; background: #fff; }
+      .page { box-shadow: none; margin: 0; }
+      a[href]:after { content: ""; } /* éviter d'imprimer les URLs */
+    }
+  
+
+a {
+    color: inherit;
+    text-decoration: underline;
+}
+a:visited {
+    color: inherit;
+}
+a:hover {
+    text-decoration: none;
+    opacity: 0.85;
+}
+
+</style>
+</head>
+<body>
+<!-- PAGE DE COUVERTURE -->
+<div class="page cover">
+<div class="logo">⚡</div>
+<h1>GUIDE PRATIQUE<br/>DU CHANGEMENT DE<br/>FOURNISSEUR D'ÉNERGIE</h1>
+<p class="subtitle">Votre transition énergétique simplifiée</p>
+<div class="brand"><a href="https://energie-conseil.co/meilleur_tarif/?utm_angle=livreblancdemenagement" target="_blank">Énergie-Conseil.co</a></div>
+</div>
+<!-- PAGE 1 - INTRODUCTION -->
+<div class="page">
+<h1>🏠 INTRODUCTION</h1>
+<div class="page-number">Page 1</div>
+<div class="intro-section">
+<h2>⚡ Pourquoi changer de fournisseur d'énergie ?</h2>
+<p>Le marché de l'énergie français offre aujourd'hui de nombreuses opportunités d'économies. Avec la libéralisation du secteur, vous avez le droit de choisir librement votre fournisseur d'électricité et de gaz, et ce changement peut vous permettre de réaliser des économies substantielles sur vos factures.</p>
+</div>
+<div class="stats">
+<div class="stat-card">
+<div class="stat-number">200€</div>
+<div class="stat-label">Économies moyennes par an</div>
+</div>
+<div class="stat-card">
+<div class="stat-number">0€</div>
+<div class="stat-label">Frais de changement</div>
+</div>
+<div class="stat-card">
+<div class="stat-number">21</div>
+<div class="stat-label">Jours pour changer</div>
+</div>
+</div>
+<h3>💡 Les avantages du changement :</h3>
+<ul>
+<li><strong>Économies potentielles</strong> : Plusieurs dizaines à centaines d'euros par an selon votre profil de consommation</li>
+<li><strong>Simplicité</strong> : Démarches gratuites et prises en charge par votre nouveau fournisseur</li>
+<li><strong>Liberté totale</strong> : Possibilité de changer autant de fois que souhaité</li>
+<li><strong>Aucune interruption</strong> : Votre approvisionnement en énergie n'est jamais coupé</li>
+</ul>
+<div class="highlight-box">
+<h3 style="margin-top: 30px;">🎯 Pourquoi choisir <a href="https://energie-conseil.co/meilleur_tarif/?utm_angle=livreblancdemenagement" target="_blank">Énergie-Conseil.co</a> ?</h3>
+<p>Notre plateforme vous accompagne dans votre transition énergétique avec un outil personnalisé qui analyse vos besoins réels et vous oriente vers les meilleures offres du marché. Contrairement aux comparateurs classiques, nous vous proposons un accompagnement sur mesure pour optimiser votre contrat d'énergie.</p>
+</div>
+</div>
+<!-- PAGE 2 - LE BON TIMING -->
+<div class="page">
+<h1>⏰ LE BON TIMING POUR CHANGER</h1>
+<div class="page-number">Page 2</div>
+<h2>📅 Timeline de votre changement de fournisseur</h2>
+<div class="timeline">
+<div class="timeline-item">
+<div class="timeline-icon">📊</div>
+<div>
+<h3>Étape 1 - Analyse (Semaine 1)</h3>
+<p>Récupération de vos dernières factures, analyse de votre profil de consommation, identification de vos besoins spécifiques.</p>
+<ul>
+<li>Collecter 12 mois de factures si possible</li>
+<li>Identifier votre consommation réelle</li>
+<li>Définir vos priorités (prix, écologie, service)</li>
+</ul>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-icon">🔍</div>
+<div>
+<h3>Étape 2 - Comparaison (Semaine 2)</h3>
+<p>Utilisation de l'outil <a href="https://energie-conseil.co/meilleur_tarif/?utm_angle=livreblancdemenagement" target="_blank">Énergie-Conseil.co</a>, étude des offres recommandées, évaluation des économies potentielles.</p>
+<ul>
+<li>Simulation personnalisée gratuite</li>
+<li>Analyse des meilleures offres du marché</li>
+<li>Calcul précis des économies</li>
+</ul>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-icon">✍️</div>
+<div>
+<h3>Étape 3 - Souscription (Semaine 3)</h3>
+<p>Contact avec le nouveau fournisseur choisi, signature du nouveau contrat, transmission des informations nécessaires.</p>
+<ul>
+<li>Contact téléphonique ou en ligne</li>
+<li>Transmission des pièces justificatives</li>
+<li>Validation du contrat</li>
+</ul>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-icon">🔄</div>
+<div>
+<h3>Étape 4 - Transition (Semaine 4)</h3>
+<p>Résiliation automatique de l'ancien contrat, activation du nouveau contrat, réception de la première facture.</p>
+<ul>
+<li>Résiliation automatique (ne pas le faire soi-même !)</li>
+<li>Activation transparente</li>
+<li>Première facture du nouveau fournisseur</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="highlight-box">
+<h3 style="margin-top: 30px;">💰 ASTUCE ÉCONOMIQUE</h3>
+<p>Le meilleur moment pour changer est maintenant ! Avec la baisse de 15% des tarifs réglementés en février 2025, certaines offres alternatives restent encore plus avantageuses. Notre outil calcule en temps réel les économies possibles selon l'évolution des prix du marché.</p>
+</div>
+</div>
+<!-- PAGE 3 - CHOISIR SON FOURNISSEUR -->
+<div class="page">
+<h1>🔍 COMMENT CHOISIR SON NOUVEAU FOURNISSEUR</h1>
+<div class="page-number">Page 3</div>
+<h2>📊 Les critères essentiels à comparer</h2>
+<div class="criteria-grid">
+<div class="criteria-card">
+<h4>💰 Le Prix</h4>
+<ul>
+<li>Prix du kWh (partie variable)</li>
+<li>Prix de l'abonnement (partie fixe)</li>
+<li>Évolution tarifaire (fixe, indexée, réglementée)</li>
+<li>Promotions et réductions éventuelles</li>
+</ul>
+</div>
+<div class="criteria-card">
+<h4>🌱 L'Origine de l'Énergie</h4>
+<ul>
+<li>Électricité verte certifiée</li>
+<li>Gaz compensé carbone</li>
+<li>Engagement environnemental du fournisseur</li>
+<li>Certifications et labels écologiques</li>
+</ul>
+</div>
+<div class="criteria-card">
+<h4>📞 Le Service Client</h4>
+<ul>
+<li>Disponibilité et horaires d'ouverture</li>
+<li>Modes de contact (téléphone, chat, email)</li>
+<li>Qualité d'accompagnement</li>
+<li>Temps de réponse moyen</li>
+</ul>
+</div>
+<div class="criteria-card">
+<h4>💻 Les Services Digitaux</h4>
+<ul>
+<li>Application mobile performante</li>
+<li>Espace client en ligne ergonomique</li>
+<li>Facture dématérialisée</li>
+<li>Outils de suivi de consommation</li>
+</ul>
+</div>
+</div>
+<h3>⚙️ Options et Services Additionnels</h3>
+<ul>
+<li><strong>Maintenance et dépannage</strong> : Services d'assistance technique</li>
+<li><strong>Solutions de pilotage</strong> : Thermostat connecté, optimisation automatique</li>
+<li><strong>Offres couplées</strong> : Électricité + gaz pour plus d'économies</li>
+<li><strong>Programmes de fidélité</strong> : Récompenses et avantages clients</li>
+</ul>
+<div class="cta-section">
+<h2 style="color: white; margin-bottom: 20px;">🎯 Notre Solution Clé en Main</h2>
+<p style="font-size: 1.1em; margin-bottom: 18px;"><a href="https://energie-conseil.co/meilleur_tarif/?utm_angle=livreblancdemenagement" target="_blank">Énergie-Conseil.co</a> analyse automatiquement tous ces critères selon votre profil et vous présente uniquement les offres faites pour vous.</p>
+<a class="cta-button" href="https://energie-conseil.co/meilleur_tarif/?utm_angle=livreblancdemenagement">✨ Testez notre outil gratuit</a>
+</div>
+</div>
+<!-- PAGE 4 - EXEMPLE DE COMPARAISON -->
+<div class="page">
+<h1>📈 EXEMPLE DE COMPARAISON CONCRÈTE</h1>
+<div class="page-number">Page 4</div>
+<h2>Simulation pour un foyer type (famille de 4 personnes)</h2>
+<p><em>Consommation annuelle : 4 500 kWh - Puissance : 6 kVA - Région : Île-de-France</em></p>
+<table class="comparison-table">
+<thead>
+<tr>
+<th>Critère</th>
+<th>Tarif Réglementé</th>
+<th>Offre Alternative 1</th>
+<th>Offre Alternative 2</th>
+<th>Évaluation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prix kWh</strong></td>
+<td>0,2516 € TTC</td>
+<td>0,2299 € TTC</td>
+<td>0,2650 € TTC</td>
+<td class="winner">✅ Alt. 1 gagnante</td>
+</tr>
+<tr>
+<td><strong>Abonnement annuel</strong></td>
+<td>151,20 € TTC</td>
+<td>150,39 € TTC</td>
+<td>144,00 € TTC</td>
+<td class="winner">✅ Alt. 2 gagnante</td>
+</tr>
+<tr>
+<td><strong>Énergie verte</strong></td>
+<td>❌</td>
+<td>✅ 100%</td>
+<td>✅ 100%</td>
+<td class="winner">✅ Alternatives</td>
+</tr>
+<tr>
+<td><strong>Service client</strong></td>
+<td>⭐⭐⭐</td>
+<td>⭐⭐⭐⭐⭐</td>
+<td>⭐⭐⭐</td>
+<td class="winner">✅ Alt. 1</td>
+</tr>
+<tr>
+<td><strong>App mobile</strong></td>
+<td>⭐⭐</td>
+<td>⭐⭐⭐⭐⭐</td>
+<td>⭐⭐⭐</td>
+<td class="winner">✅ Alt. 1</td>
+</tr>
+<tr>
+<td><strong>Facture annuelle</strong></td>
+<td>1 283,40 €</td>
+<td>1 194,94 €</td>
+<td>1 271,40 €</td>
+<td class="winner">🏆 Alt. 1</td>
+</tr>
+<tr class="winner">
+<td><strong>Économie/an</strong></td>
+<td>-</td>
+<td><strong>-88,46 €</strong></td>
+<td><strong>-12,00 €</strong></td>
+<td><strong>🏆 Alternative 1</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight-box">
+<h3 style="margin-top: 30px;">🏆 Résultat de la Comparaison</h3>
+<p>L'offre alternative 1 permet d'économiser <strong>88,46€ par an</strong> (soit plus de 7€ par mois) tout en bénéficiant d'électricité 100% verte et d'un service client de qualité supérieure.</p>
+<p>Cette simulation illustre parfaitement pourquoi il ne faut pas se limiter au seul prix du kWh. L'abonnement, la qualité de service et les services digitaux jouent un rôle déterminant dans le choix optimal.</p>
+</div>
+<h3>📋 Points clés de cette analyse :</h3>
+<ul>
+<li>Le prix du kWh n'est pas le seul critère déterminant</li>
+<li>Les économies réelles se calculent sur la facture totale annuelle</li>
+<li>Les services additionnels (app mobile, service client) ont une valeur</li>
+<li>L'énergie verte peut être obtenue sans surcoût</li>
+</ul>
+<p><strong>Notre outil <a href="https://energie-conseil.co/meilleur_tarif/?utm_angle=livreblancdemenagement" target="_blank">Énergie-Conseil.co</a> effectue automatiquement cette analyse complexe pour votre profil spécifique.</strong></p>
+</div>
+<!-- PAGE 5 - FAQ -->
+<div class="page">
+<h1>❓ FOIRE AUX QUESTIONS</h1>
+<div class="page-number">Page 5</div>
+<div class="faq-item">
+<div class="faq-question">🔧 Le changement va-t-il nécessiter des travaux chez moi ?</div>
+<div class="faq-answer">
+<strong>Non, aucun travaux n'est nécessaire.</strong> Votre installation électrique et votre compteur restent inchangés.
+        Seule la facturation change. Le réseau de distribution (géré par Enedis pour l'électricité et GRDF pour le gaz) reste
+        le même pour tous les fournisseurs.
+      </div>
+</div>
+<div class="faq-item">
+<div class="faq-question">💸 Y a-t-il des frais pour changer de fournisseur ?</div>
+<div class="faq-answer">
+<strong>Non, le changement de fournisseur est entièrement gratuit.</strong> Aucun frais de résiliation, de souscription,
+        de dossier ou de mise en service ne peut vous être facturé pour un simple changement de fournisseur.
+      </div>
+</div>
+<div class="faq-item">
+<div class="faq-question">⚡ Risque-t-il d'y avoir une coupure d'électricité pendant le changement ?</div>
+<div class="faq-answer">
+<strong>Non.</strong> La continuité de votre approvisionnement est garantie. Le changement est purement administratif
+        et n'entraîne aucune interruption.
+      </div>
+</div>
+<div class="faq-item">
+<div class="faq-question">⏱️ Combien de temps cela prend-il ?</div>
+<div class="faq-answer">
+        Généralement <strong>environ 21 jours</strong> entre la souscription et l'activation, selon les délais de gestion et la date de relève.
+      </div>
+</div>
+<div class="faq-item">
+<div class="faq-question">📄 Suis-je engagé ?</div>
+<div class="faq-answer">
+        Les offres sont en principe <strong>sans engagement</strong>. Vous pouvez à nouveau changer si une offre plus avantageuse apparaît.
+      </div>
+</div>
+<div class="faq-item">
+<div class="faq-question">📟 Et si j'ai un compteur Linky ?</div>
+<div class="faq-answer">
+<strong>Aucun souci.</strong> La relève est automatique et le changement de fournisseur est particulièrement simple avec Linky.
+      </div>
+</div>
+<p style="margin-top:18px">Besoin d'aide personnalisée ? Rendez-vous sur <strong><a href="https://energie-conseil.co/meilleur_tarif/?utm_angle=livreblancdemenagement" target="_blank">Énergie-Conseil.co</a></strong> pour une simulation gratuite.</p>
+</div>
+</body>
+</html>
